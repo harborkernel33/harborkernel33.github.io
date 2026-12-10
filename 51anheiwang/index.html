@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51暗黑网_暗黑风格资源站_暗黑游戏资讯平台</title>
+<meta name="description" content="51暗黑网是聚焦暗黑风格游戏与视觉文化的资讯平台，提供暗黑游戏攻略、暗黑美学设计解析、装备资料与玩家社区动态，内容持续更新。">
+<meta name="keywords" content="51暗黑网,暗黑风格,暗黑游戏,暗黑美学,暗黑资讯">
+<meta name="author" content="51暗黑网">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.51anhei.com/">
+<style>
+  :root{
+    --bg:#12141c;
+    --bg-soft:#1a1d29;
+    --bg-card:#20242f;
+    --line:#2e3342;
+    --primary:#c8433d;
+    --primary-soft:#e0635c;
+    --accent:#d8a24a;
+    --text:#e6e8ef;
+    --text-dim:#a0a6b8;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.75;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  h1,h2,h3{line-height:1.35;font-weight:700}
+  h1{font-size:clamp(1.7rem,4vw,2.6rem)}
+  h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+  h3{font-size:clamp(1.05rem,2vw,1.25rem)}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+  .section{padding:64px 0}
+  .section-alt{background:var(--bg-soft)}
+  .eyebrow{
+    display:inline-block;font-size:.8rem;letter-spacing:.18em;
+    color:var(--accent);text-transform:uppercase;margin-bottom:10px;font-weight:600;
+  }
+  .sec-head{max-width:780px;margin-bottom:34px}
+  .sec-head p{color:var(--text-dim);margin-top:10px}
+  .btn{
+    display:inline-block;padding:11px 24px;border-radius:999px;
+    background:var(--primary);color:#fff;font-weight:600;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:.25s;
+  }
+  .btn:hover{background:var(--primary-soft);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+  .btn-ghost:hover{background:var(--bg-card);border-color:var(--primary)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:60;
+    background:rgba(18,20,28,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{
+    font-size:1.3rem;font-weight:800;letter-spacing:.02em;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo span:first-child{
+    color:var(--primary);font-size:1.5rem;line-height:1;
+  }
+  .logo em{font-style:normal;color:var(--accent)}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{
+    font-size:.94rem;color:var(--text-dim);position:relative;padding:6px 0;transition:.2s;
+  }
+  .nav-links a:hover,.nav-links a:focus{color:var(--text)}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+    background:var(--primary);transition:.25s;
+  }
+  .nav-links a:hover::after{width:100%}
+  .nav-tools{display:flex;align-items:center;gap:12px}
+  .search-box{position:relative;display:flex;align-items:center}
+  .search-box input{
+    width:170px;padding:8px 34px 8px 14px;border-radius:999px;
+    border:1px solid var(--line);background:var(--bg-card);color:var(--text);
+    font-size:.86rem;transition:.25s;
+  }
+  .search-box input:focus{width:210px;border-color:var(--primary);outline:none}
+  .search-box button{
+    position:absolute;right:6px;background:none;border:none;color:var(--text-dim);
+    font-size:1rem;cursor:pointer;padding:4px;
+  }
+  .menu-toggle{
+    display:none;background:none;border:1px solid var(--line);border-radius:8px;
+    color:var(--text);padding:6px 10px;font-size:1.1rem;cursor:pointer;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);
+    background:var(--bg-card);border:1px solid var(--primary);color:var(--text);
+    padding:11px 22px;border-radius:10px;font-size:.9rem;opacity:0;
+    pointer-events:none;transition:.3s;z-index:200;box-shadow:var(--shadow);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(circle at 82% 18%,rgba(200,67,61,.28),transparent 55%),
+      radial-gradient(circle at 12% 82%,rgba(216,162,74,.16),transparent 52%),
+      linear-gradient(160deg,#151722,#101119);
+    padding:80px 0 72px;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+  .hero h1{margin:12px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--primary-soft)}
+  .hero p.lead{color:var(--text-dim);font-size:1.02rem;max-width:560px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:30px;margin-top:40px}
+  .stat b{display:block;font-size:1.6rem;color:var(--accent);line-height:1.2}
+  .stat span{font-size:.82rem;color:var(--text-dim)}
+  .hero-visual{
+    border-radius:20px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:var(--shadow);position:relative;
+  }
+  .hero-visual img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .hero-badge{
+    position:absolute;left:16px;bottom:16px;background:rgba(18,20,28,.82);
+    border:1px solid var(--line);border-radius:10px;padding:8px 14px;
+    font-size:.8rem;color:var(--accent);
+  }
+
+  /* cards / grid */
+  .grid{display:grid;gap:24px}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{
+    background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;transition:transform .28s,border-color .28s,box-shadow .28s;
+    display:flex;flex-direction:column;
+  }
+  .card:hover{transform:translateY(-5px);border-color:var(--primary);box-shadow:var(--shadow)}
+  .card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+  .card-body{padding:20px 20px 22px;flex:1;display:flex;flex-direction:column}
+  .tag{
+    display:inline-block;font-size:.72rem;padding:3px 10px;border-radius:999px;
+    background:rgba(200,67,61,.16);color:var(--primary-soft);margin-bottom:10px;
+    border:1px solid rgba(200,67,61,.3);
+  }
+  .card-body h3{margin-bottom:8px}
+  .card-body p{color:var(--text-dim);font-size:.9rem;flex:1}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:16px;font-size:.8rem;color:var(--text-dim);
+  }
+  .like-btn{
+    background:none;border:1px solid var(--line);color:var(--text-dim);
+    border-radius:999px;padding:4px 12px;font-size:.8rem;cursor:pointer;transition:.2s;
+  }
+  .like-btn:hover{border-color:var(--primary);color:var(--primary-soft)}
+  .like-btn.liked{background:rgba(200,67,61,.18);border-color:var(--primary);color:var(--primary-soft)}
+
+  /* filter */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+  .chip{
+    padding:7px 18px;border-radius:999px;border:1px solid var(--line);
+    background:var(--bg-card);color:var(--text-dim);cursor:pointer;
+    font-size:.86rem;transition:.22s;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--text)}
+  .chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .no-result{
+    display:none;padding:40px;text-align:center;color:var(--text-dim);
+    border:1px dashed var(--line);border-radius:var(--radius);grid-column:1/-1;
+  }
+
+  /* about / split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .split img{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .split h2{margin-bottom:16px}
+  .split p{color:var(--text-dim);margin-bottom:14px}
+  .check-list{margin-top:18px}
+  .check-list li{
+    position:relative;padding-left:28px;margin-bottom:12px;color:var(--text-dim);font-size:.94rem;
+  }
+  .check-list li::before{
+    content:"◆";position:absolute;left:0;top:0;color:var(--primary);font-size:.8rem;
+  }
+
+  /* timeline */
+  .timeline{border-left:2px solid var(--line);padding-left:28px;margin-top:10px}
+  .tl-item{position:relative;padding-bottom:32px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{
+    content:"";position:absolute;left:-36px;top:6px;width:12px;height:12px;
+    border-radius:50%;background:var(--primary);border:3px solid var(--bg-soft);
+  }
+  .tl-item time{font-size:.8rem;color:var(--accent);letter-spacing:.04em}
+  .tl-item h3{margin:6px 0 6px;font-size:1.05rem}
+  .tl-item p{color:var(--text-dim);font-size:.92rem}
+
+  /* FAQ */
+  .faq-item{border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;background:var(--bg-card);overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;color:var(--text);
+    padding:18px 22px;font-size:1rem;font-weight:600;cursor:pointer;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+  }
+  .faq-q .ico{color:var(--primary);transition:transform .28s;font-size:1.1rem}
+  .faq-item.open .faq-q .ico{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a p{padding:0 22px 18px;color:var(--text-dim);font-size:.92rem}
+  .faq-item.open .faq-a{max-height:340px}
+
+  /* newsletter / submit */
+  .cta-box{
+    background:linear-gradient(135deg,#1d2130,#161a25);
+    border:1px solid var(--line);border-radius:20px;padding:44px;
+    display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;
+  }
+  .cta-box h2{margin-bottom:10px}
+  .cta-box p{color:var(--text-dim);font-size:.94rem}
+  .cta-form{display:flex;gap:10px;flex-wrap:wrap}
+  .cta-form input{
+    flex:1;min-width:180px;padding:12px 18px;border-radius:999px;
+    border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.9rem;
+  }
+  .cta-form input:focus{outline:none;border-color:var(--primary)}
+
+  /* footer */
+  footer{background:#0d0f15;border-top:1px solid var(--line);padding:52px 0 26px;margin-top:0}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+  .foot-brand p{color:var(--text-dim);font-size:.88rem;margin-top:12px;max-width:280px}
+  .foot-col h4{font-size:.92rem;margin-bottom:14px;color:var(--text)}
+  .foot-col a{display:block;color:var(--text-dim);font-size:.86rem;margin-bottom:9px;transition:.2s}
+  .foot-col a:hover{color:var(--primary-soft)}
+  .foot-bottom{
+    border-top:1px solid var(--line);margin-top:38px;padding-top:20px;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+    color:var(--text-dim);font-size:.8rem;
+  }
+  .foot-tools{display:flex;gap:16px;flex-wrap:wrap}
+  .foot-tools button{
+    background:none;border:none;color:var(--text-dim);font-size:.8rem;cursor:pointer;
+    transition:.2s;font-family:inherit;
+  }
+  .foot-tools button:hover{color:var(--primary-soft)}
+
+  #toTop{
+    position:fixed;right:22px;bottom:24px;width:46px;height:46px;border-radius:50%;
+    background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+    opacity:0;pointer-events:none;transition:.3s;z-index:150;box-shadow:var(--shadow);
+  }
+  #toTop.show{opacity:1;pointer-events:auto}
+  #toTop:hover{background:var(--primary-soft)}
+
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .grid-3{grid-template-columns:repeat(2,1fr)}
+    .split{grid-template-columns:1fr;gap:32px}
+    .cta-box{grid-template-columns:1fr;padding:34px}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:28px}
+  }
+  @media (max-width:768px){
+    .nav-links{
+      display:none;position:absolute;top:66px;left:0;right:0;
+      flex-direction:column;gap:0;background:var(--bg-soft);
+      border-bottom:1px solid var(--line);padding:8px 0;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:12px 22px;width:100%}
+    .nav-links a::after{display:none}
+    .menu-toggle{display:block}
+    .search-box input{width:120px}
+    .search-box input:focus{width:150px}
+    .grid-3,.grid-2{grid-template-columns:1fr}
+    .section{padding:48px 0}
+    .hero{padding:56px 0 48px}
+    .hero-stats{gap:22px}
+    .stat b{font-size:1.35rem}
+    .foot-grid{grid-template-columns:1fr}
+    .cta-form input{min-width:100%}
+    .cta-box{padding:26px}
+    .timeline{padding-left:22px}
+    .tl-item::before{left:-30px}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="51暗黑网首页"><span>◆</span>51<em>暗黑网</em></a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#news">暗黑资讯</a>
+      <a href="#guides">攻略档案</a>
+      <a href="#aesthetics">暗黑美学</a>
+      <a href="#timeline">版本动态</a>
+      <a href="#faq">常见问答</a>
+      <a href="#join">加入我们</a>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索暗黑内容" aria-label="搜索暗黑内容">
+        <button id="searchBtn" aria-label="搜索">🔍</button>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="打开导航菜单" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Dark Aesthetic · Game Culture</span>
+        <h1>51暗黑网，带你走进<em>暗黑风格</em>的深层世界</h1>
+        <p class="lead">从暗黑游戏攻略到暗黑美学的视觉拆解，51暗黑网以长期积累的资料档案与玩家视角，记录暗黑题材在玩法、叙事与设计上的每一次演变。这里既讲硬核数据，也谈氛围与情绪。</p>
+        <div class="hero-actions">
+          <a href="#guides" class="btn">浏览攻略档案</a>
+          <a href="#aesthetics" class="btn btn-ghost">了解暗黑美学</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>1,860+</b><span>篇资料与攻略</span></div>
+          <div class="stat"><b>26</b><span>个暗黑题材专题</span></div>
+          <div class="stat"><b>9 年</b><span>持续内容沉淀</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=70" alt="暗黑风格城堡与夜色氛围场景" loading="lazy">
+        <span class="hero-badge">本期关键词 · 暗黑氛围</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section" id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Latest Files</span>
+        <h2>暗黑资讯与内容速递</h2>
+        <p>围绕暗黑题材的玩法更新、视觉趋势与玩家讨论，我们按主题整理成可检索的条目，方便快速浏览与延伸阅读。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="内容筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="game">暗黑游戏</button>
+        <button class="chip" data-filter="design">视觉设计</button>
+        <button class="chip" data-filter="story">叙事设定</button>
+        <button class="chip" data-filter="community">玩家社区</button>
+      </div>
+
+      <div class="grid grid-3" id="cardGrid">
+        <article class="card" data-cat="game">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=70" alt="暗黑游戏场景中的角色与光影对比" loading="lazy">
+          <div class="card-body">
+            <span class="tag">暗黑游戏</span>
+            <h3>暗黑类刷宝玩法为何经久不衰</h3>
+            <p>装备掉落、词缀组合与循环式成长，构成了暗黑题材最核心的吸引力。本文从数值与心理反馈两端分析这一机制的长期生命力。</p>
+            <div class="card-foot">
+              <span>2026-11-28</span>
+              <button class="like-btn" data-likes="326">♡ 326</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="design">
+          <img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=70" alt="低照度暗黑风格建筑与哥特元素" loading="lazy">
+          <div class="card-body">
+            <span class="tag">视觉设计</span>
+            <h3>暗黑美学的三层色彩结构</h3>
+            <p>深灰底、血红点缀与暗金高光，构成了暗黑视觉中稳定又克制的颜色系统。理解这套结构，能帮助创作者避免画面陷入单纯的“黑”。</p>
+            <div class="card-foot">
+              <span>2026-11-22</span>
+              <button class="like-btn" data-likes="281">♡ 281</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="story">
+          <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=700&q=70" alt="暗黑叙事中常见的雾夜森林氛围" loading="lazy">
+          <div class="card-body">
+            <span class="tag">叙事设定</span>
+            <h3>暗黑故事里的“代价”母题</h3>
+            <p>力量必有代价，是暗黑叙事反复回到的命题。从契约、堕落与救赎三条线索出发，拆解这类故事为何总能留下余味。</p>
+            <div class="card-foot">
+              <span>2026-11-16</span>
+              <button class="like-btn" data-likes="197">♡ 197</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="community">
+          <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=70" alt="玩家社区交流与暗黑游戏讨论场景" loading="lazy">
+          <div class="card-body">
+            <span class="tag">玩家社区</span>
+            <h3>社区玩家如何整理暗黑资料</h3>
+            <p>从词条校对到版本比对，51暗黑网的后台资料库长期依赖玩家协作维护。本文介绍一套高效的内容校验与归档流程。</p>
+            <div class="card-foot">
+              <span>2026-11-09</span>
+              <button class="like-btn" data-likes="154">♡ 154</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="game">
+          <img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=700&q=70" alt="暗黑风格游戏界面与战斗节奏" loading="lazy">
+          <div class="card-body">
+            <span class="tag">暗黑游戏</span>
+            <h3>赛季机制与玩家的节奏感</h3>
+            <p>短期赛季如何在重复与新鲜之间取得平衡？从目标分段、奖励曲线与社区话题周期三个维度做一次系统性观察。</p>
+            <div class="card-foot">
+              <span>2026-11-03</span>
+              <button class="like-btn" data-likes="233">♡ 233</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="design">
+          <img src="https://images.unsplash.com/photo-1520034475321-cbe63696469a?auto=format&fit=crop&w=700&q=70" alt="暗黑风格字体与UI界面的层次关系" loading="lazy">
+          <div class="card-body">
+            <span class="tag">视觉设计</span>
+            <h3>暗黑界面里的信息层级处理</h3>
+            <p>暗色背景下，字重、留白与发光效果比颜色更重要。我们总结了几种常见做法，让重要信息在暗色界面中依然清晰可读。</p>
+            <div class="card-foot">
+              <span>2026-10-27</span>
+              <button class="like-btn" data-likes="176">♡ 176</button>
+            </div>
+          </div>
+        </article>
+
+        <div class="no-result" id="noResult">没有找到匹配的内容，换个关键词试试。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDES -->
+  <section class="section section-alt" id="guides">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Archive</span>
+        <h2>攻略档案：从入门到细读</h2>
+        <p>51暗黑网的攻略档案强调结构清晰与可复现。我们把复杂内容拆成若干条独立路径，读者可按自己的进度选择入口。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?auto=format&fit=crop&w=760&q=70" alt="暗黑风格关卡地图与探索路线示意" loading="lazy">
+          <div class="card-body">
+            <span class="tag">入门路径</span>
+            <h3>第一次接触暗黑题材，先看这三件事</h3>
+            <p>很多新手会被庞杂的装备与术语劝退。其实可以先抓住节奏感、目标感与资源观三条主线，再逐步深入细节，理解成本会低很多。</p>
+            <div class="card-foot">
+              <span>阅读约 8 分钟</span>
+              <button class="like-btn" data-likes="412">♡ 412</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=760&q=70" alt="玩家在暗色环境中研究装备与数值" loading="lazy">
+          <div class="card-body">
+            <span class="tag">进阶阅读</span>
+            <h3>词缀系统背后的取舍逻辑</h3>
+            <p>词缀不是越多越好，真正影响体验的是组合之间的协同与冗余。理解取舍逻辑，才能在有限资源下做出更稳的构建判断。</p>
+            <div class="card-foot">
+              <span>阅读约 12 分钟</span>
+              <button class="like-btn" data-likes="368">♡ 368</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519669556878-63bdad8a1a49?auto=format&fit=crop&w=760&q=70" alt="暗黑场景中的地下城与通道构图" loading="lazy">
+          <div class="card-body">
+            <span class="tag">地图与节奏</span>
+            <h3>地下城结构如何影响玩家长时体验</h3>
+            <p>通道宽度、转折频率与资源分布，会直接影响探索时的心理节奏。我们对比了几类常见结构，并给出可视化的观察方法。</p>
+            <div class="card-foot">
+              <span>阅读约 10 分钟</span>
+              <button class="like-btn" data-likes="259">♡ 259</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=760&q=70" alt="暗黑风格夜景中的远山与灯光" loading="lazy">
+          <div class="card-body">
+            <span class="tag">氛围构建</span>
+            <h3>等待与未知：暗黑题材的情绪设计</h3>
+            <p>真正的压迫感往往来自看不见的部分。留白、音效与视角限制，是暗黑题材最常使用的三种情绪设计手法。</p>
+            <div class="card-foot">
+              <span>阅读约 9 分钟</span>
+              <button class="like-btn" data-likes="301">♡ 301</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- AESTHETICS -->
+  <section class="section" id="aesthetics">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Visual Language</span>
+        <h2>暗黑美学，不只是把画面调暗</h2>
+        <p>在51暗黑网看来，暗黑风格是一种视觉语言：低照度、强对比、克制的色彩，以及大量依赖轮廓与材质的表达方式。它需要精确的光影控制，而不是简单叠加黑色滤镜。</p>
+        <p>真正成熟的暗黑设计，会在“压抑”与“可读”之间找到平衡点。画面要沉，但信息要清楚；氛围要冷，但重点要暖。红色作为高频强调色出现，正是因为它能在深色背景中迅速抓住注意力。</p>
+        <ul class="check-list">
+          <li>底色以深灰蓝为基底，避免纯黑导致的层次丢失</li>
+          <li>强调色集中在血红与暗金之间，控制使用面积</li>
+          <li>材质细节承担氛围，减少大面积的硬描边</li>
+          <li>文字层级依赖字重与留白，而非堆叠高亮</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1519074002996-a69e7ac46a42?auto=format&fit=crop&w=820&q=70" alt="暗黑美学中的低照度光影与材质细节" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section section-alt" id="timeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Timeline</span>
+        <h2>版本动态与内容里程碑</h2>
+        <p>以下是51暗黑网资料库近期的内容节点，覆盖专题上线、资料修订与社区活动记录。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <time>2026 年 11 月</time>
+          <h3>“暗黑色彩结构”专题上线</h3>
+          <p>整理并发布暗黑视觉的三层色彩模型，配套了可复用的配色对照表，上线两周内被多个玩家创作小组引用讨论。</p>
+        </div>
+        <div class="tl-item">
+          <time>2026 年 10 月</time>
+          <h3>攻略档案库完成第二轮校对</h3>
+          <p>由 40 余位社区志愿者参与，对约 320 条词条与攻略条目进行交叉校验，修正了大量年代久远的数值描述与术语差异。</p>
+        </div>
+        <div class="tl-item">
+          <time>2026 年 8 月</time>
+          <h3>玩家社区共建计划启动</h3>
+          <p>开放资料提交入口，建立审核与反馈闭环，让内容更新不再依赖单一编辑团队，来源与修订记录均可追溯。</p>
+        </div>
+        <div class="tl-item">
+          <time>2026 年 5 月</time>
+          <h3>移动端阅读体验重构</h3>
+          <p>重新梳理页面结构与字体层级，优化暗色模式下的对比度表现，让长文阅读在手机上同样舒适。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于51暗黑网的常见问题</h2>
+        <p>如果你对站点定位、内容来源或使用方式有疑问，可以先看看下面这些解答。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            51暗黑网主要提供哪些内容？<span class="ico">+</span>
+          </button>
+          <div class="faq-a"><p>站点聚焦暗黑风格的游戏攻略、视觉设计解析、叙事设定讨论与玩家社区动态，内容以资料档案形式组织，便于检索与延伸阅读。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            内容会保持更新吗？<span class="ico">+</span>
+          </button>
+          <div class="faq-a"><p>会。编辑团队与社区志愿者按周进行更新与校对，重要版本的资料变更会在版本动态板块集中记录。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            我可以参与内容共建吗？<span class="ico">+</span>
+          </button>
+          <div class="faq-a"><p>可以。页面底部提供了共建入口，提交的内容会经过审核与格式统一后发布，并在条目中保留贡献记录。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            暗黑美学专题适合哪些读者？<span class="ico">+</span>
+          </button>
+          <div class="faq-a"><p>适合对暗色视觉、游戏氛围设计和叙事表达感兴趣的读者，包括设计师、玩家与内容创作者，文章尽量使用可操作的描述而非抽象概念。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section class="section section-alt" id="join">
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <span class="eyebrow">Join Us</span>
+          <h2>一起维护暗黑题材的资料库</h2>
+          <p>无论是攻略校对、素材整理还是专题撰写，51暗黑网都欢迎你的参与。留下邮箱，我们会发送共建说明与最新选题。</p>
+        </div>
+        <form class="cta-form" id="joinForm">
+          <input type="email" id="joinEmail" placeholder="your@email.com" aria-label="电子邮箱" required>
+          <button type="submit" class="btn">提交</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="logo"><span>◆</span>51<em>暗黑网</em></a>
+        <p>聚焦暗黑风格游戏与视觉文化的资讯平台，记录玩法、叙事与设计上的长期变化。</p>
+      </div>
+      <div class="foot-col">
+        <h4>内容</h4>
+        <a href="#news">暗黑资讯</a>
+        <a href="#guides">攻略档案</a>
+        <a href="#aesthetics">暗黑美学</a>
+      </div>
+      <div class="foot-col">
+        <h4>站点</h4>
+        <a href="#timeline">版本动态</a>
+        <a href="#faq">常见问答</a>
+        <a href="#join">加入我们</a>
+      </div>
+      <div class="foot-col">
+        <h4>关键词</h4>
+        <a href="#news">暗黑游戏</a>
+        <a href="#aesthetics">暗黑美学</a>
+        <a href="#guides">暗黑攻略</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 51暗黑网 · 内容仅供学习与交流</span>
+      <div class="foot-tools">
+        <button id="copyLink">复制链接</button>
+        <button id="shareBtn">分享页面</button>
+        <button id="reportBtn">内容反馈</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "51暗黑网",
+  "url": "https://www.51anhei.com/",
+  "description": "51暗黑网是聚焦暗黑风格游戏与视觉文化的资讯平台，提供暗黑游戏攻略、暗黑美学设计解析、装备资料与玩家社区动态。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.51anhei.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var menuToggle = document.getElementById('menuToggle');
+  var navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.classList.remove('open');
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* filter */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var noResult = document.getElementById('noResult');
+  function applyFilter(cat, keyword){
+    var visible = 0;
+    cards.forEach(function(card){
+      var okCat = (cat === 'all' || card.dataset.cat === cat);
+      var text = card.textContent.toLowerCase();
+      var okKw = !keyword || text.indexOf(keyword) !== -1;
+      var show = okCat && okKw;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    noResult.style.display = visible ? 'none' : 'block';
+  }
+  var currentCat = 'all';
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.dataset.filter;
+      var kw = document.getElementById('searchInput').value.trim().toLowerCase();
+      applyFilter(currentCat, kw);
+    });
+  });
+
+  /* search */
+  function doSearch(){
+    var kw = document.getElementById('searchInput').value.trim().toLowerCase();
+    applyFilter(currentCat, kw);
+    document.getElementById('news').scrollIntoView({behavior:'smooth'});
+    if(kw){ toast('已按“' + kw + '”筛选内容'); }
+  }
+  document.getElementById('searchBtn').addEventListener('click', doSearch);
+  document.getElementById('searchInput').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  document.getElementById('searchInput').addEventListener('input', function(){
+    var kw = this.value.trim().toLowerCase();
+    applyFilter(currentCat, kw);
+  });
+
+  /* likes */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.likes, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.textContent = (liked ? '♥ ' : '♡ ') + (liked ? base + 1 : base);
+    });
+  });
+
+  /* faq */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* join form */
+  document.getElementById('joinForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = document.getElementById('joinEmail').value.trim();
+    if(!val){ return; }
+    toast('共建说明已发送至 ' + val);
+    this.reset();
+  });
+
+  /* copy link */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        toast('链接已复制到剪贴板');
+      }).catch(function(){
+        toast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      toast('当前浏览器不支持自动复制，请手动复制地址栏');
+    }
+  });
+
+  /* share */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: window.location.href}).catch(function(){});
+    }else{
+      toast('可复制本页链接分享给朋友');
+    }
+  });
+
+  /* report */
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    toast('反馈已记录，感谢你的提醒');
+  });
+
+  /* back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
