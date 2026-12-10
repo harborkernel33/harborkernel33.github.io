@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冂opho冂几ocx13_品牌官网_产品与资讯</title>
+<meta name="description" content="冂opho冂几ocx13 品牌官方网站，介绍品牌理念、产品系列、生活场景与最新资讯，提供完整选购参考与品牌动态。">
+<meta name="keywords" content="冂opho冂几ocx13,品牌,产品,资讯">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.example.com/">
+<style>
+:root{
+  --brand:#2f5d8a;
+  --brand-deep:#1d3f60;
+  --brand-soft:#e7eff7;
+  --accent:#d98c3f;
+  --accent-soft:#fbeedd;
+  --ink:#1f2733;
+  --ink-2:#4a5666;
+  --line:#d9e2ec;
+  --bg:#f6f9fc;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(31,39,51,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:1.9rem}
+h2{font-size:1.5rem;color:var(--brand-deep)}
+h3{font-size:1.12rem;color:var(--brand-deep)}
+p{margin:0 0 1em}
+ul{padding-left:1.2em}
+.container{width:min(1120px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{font-weight:700;font-size:1.15rem;letter-spacing:.5px;color:var(--brand-deep);display:flex;align-items:center;gap:8px}
+.logo .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main-nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+nav.main-nav a{
+  padding:8px 12px;border-radius:999px;font-size:.95rem;color:var(--ink-2);transition:.2s;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{background:var(--brand-soft);color:var(--brand-deep);outline:none}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:var(--white);border-radius:10px;
+  padding:8px 12px;font-size:.95rem;color:var(--brand-deep);cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Hero */
+.hero{
+  position:relative;
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand) 70%);
+  color:#fff;
+  padding:64px 0 72px;
+  overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;bottom:-140px;width:420px;height:420px;
+  border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(217,140,63,.45),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;position:relative;z-index:1}
+.hero h1{color:#fff;font-size:2.1rem;letter-spacing:.5px}
+.hero p.lead{color:#e6eef7;font-size:1.03rem;max-width:34em}
+.hero .badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.badge{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:6px 12px;border-radius:999px;font-size:.85rem;color:#eef5fb;
+}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{
+  display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:.2s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c47a2f;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
+  border-radius:var(--radius);padding:22px;color:#eef5fb;font-size:.95rem;
+}
+.hero-card h3{color:#fff;margin-top:0}
+
+/* Sections */
+section{padding:56px 0}
+section.alt{background:var(--white)}
+.section-head{max-width:46em;margin-bottom:28px}
+.section-head p{color:var(--ink-2)}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.5px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:8px;
+}
+
+/* Cards */
+.grid{display:grid;gap:20px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+  display:flex;flex-direction:column;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:0 14px 30px rgba(47,93,138,.16)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h3{margin:0}
+.card-body p{color:var(--ink-2);font-size:.94rem;margin:0}
+.tag{
+  display:inline-block;font-size:.75rem;padding:3px 10px;border-radius:999px;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:600;
+}
+.tag.gold{background:var(--accent-soft);color:#8a5417}
+
+/* Filter */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+.chip{
+  border:1px solid var(--line);background:var(--white);color:var(--ink-2);
+  padding:7px 16px;border-radius:999px;font-size:.9rem;cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.empty-tip{color:var(--ink-2);font-size:.95rem;display:none}
+
+/* Content blocks */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.stat{
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;text-align:center;
+}
+.stat strong{display:block;font-size:1.7rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.88rem;color:var(--ink-2)}
+
+/* Accordion */
+.acc-item{border:1px solid var(--line);border-radius:12px;background:var(--white);margin-bottom:12px;overflow:hidden}
+.acc-btn{
+  width:100%;text-align:left;background:none;border:0;padding:16px 18px;
+  font-size:1rem;font-weight:600;color:var(--brand-deep);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.acc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.acc-btn .mark{transition:transform .25s;color:var(--accent);font-size:1.2rem}
+.acc-btn[aria-expanded="true"] .mark{transform:rotate(45deg)}
+.acc-panel{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 18px}
+.acc-panel p{color:var(--ink-2);font-size:.95rem;padding-bottom:16px;margin:0}
+
+/* Actions */
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.act{
+  border:1px solid var(--line);background:var(--white);border-radius:999px;
+  padding:8px 16px;font-size:.9rem;color:var(--ink-2);cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-deep)}
+.act:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.act.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep)}
+.act .num{font-variant-numeric:tabular-nums}
+
+/* Form / modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,30,42,.55);display:none;
+  align-items:center;justify-content:center;z-index:100;padding:20px;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:520px;width:100%;
+  padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.3);position:relative;max-height:88vh;overflow:auto;
+}
+.modal h3{margin-top:0}
+.modal .close{
+  position:absolute;right:14px;top:10px;background:none;border:0;font-size:1.5rem;
+  color:var(--ink-2);cursor:pointer;line-height:1;
+}
+.modal .close:focus-visible{outline:2px solid var(--accent)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.9rem;font-weight:600;margin-bottom:6px;color:var(--ink-2)}
+.field input,.field textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;
+  background:var(--bg);color:var(--ink);
+}
+.field input:focus,.field textarea:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+  background:var(--brand-deep);color:#fff;padding:11px 22px;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Back to top */
+#top-btn{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  border:0;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(47,93,138,.35);opacity:0;pointer-events:none;transition:.3s;z-index:80;
+}
+#top-btn.show{opacity:1;pointer-events:auto}
+#top-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Comments */
+.comment-new{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.comment-new input{
+  flex:1;min-width:200px;border:1px solid var(--line);border-radius:999px;padding:10px 16px;
+  font:inherit;background:var(--white);
+}
+.comment-new input:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+.comment-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.comment-list li{
+  background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:.94rem;
+}
+.comment-list .who{font-weight:600;color:var(--brand-deep);margin-right:8px}
+.comment-list .when{font-size:.8rem;color:#8a96a6}
+
+/* Footer */
+footer.site{
+  background:var(--brand-deep);color:#c8d8e6;padding:44px 0 24px;margin-top:0;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer.site h4{color:#fff;font-size:1rem;margin:0 0 12px}
+footer.site a{color:#c8d8e6}
+footer.site a:hover{color:#fff}
+footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.92rem}
+.copy{border-top:1px solid rgba(255,255,255,.16);margin-top:28px;padding-top:16px;font-size:.84rem;color:#9fb4c8;text-align:center}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  h1{font-size:1.6rem}
+  .hero{padding:44px 0 52px}
+  .hero h1{font-size:1.7rem}
+  nav.main-nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);padding:10px 4vw 16px;
+    flex-direction:column;align-items:stretch;box-shadow:var(--shadow);
+  }
+  nav.main-nav.open{display:flex}
+  nav.main-nav a{padding:11px 14px;border-radius:10px}
+  .nav-toggle{display:inline-block}
+  .nav-wrap{position:relative}
+  .grid-3,.grid-2,.two-col,.stat-row,.footer-grid{grid-template-columns:1fr}
+  section{padding:40px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <a class="logo" href="#top" aria-label="冂opho冂几ocx13 首页"><span class="dot"></span>冂opho冂几ocx13</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#about">品牌理念</a>
+      <a href="#series">产品系列</a>
+      <a href="#scene">生活场景</a>
+      <a href="#news">品牌资讯</a>
+      <a href="#faq">常见问答</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="heroTitle">冂opho冂几ocx13：让日常器物回到恰好的位置</h1>
+        <p class="lead">冂opho冂几ocx13 是一个围绕收纳与生活秩序展开的品牌，专注把结构之美带进客厅、书房与卧室。我们相信，好的器物不必喧哗，它只需要在需要的时候，安静地出现。</p>
+        <div class="badges">
+          <span class="badge">模块化结构</span>
+          <span class="badge">可持续材料</span>
+          <span class="badge">长期主义设计</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#series">浏览产品系列</a>
+          <a class="btn btn-ghost" href="#about">了解品牌理念</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="品牌速览">
+        <h3>品牌速览</h3>
+        <p>冂opho冂几ocx13 成立于城市边缘的一间小工作坊，最初只有三张图纸和两台旧机床。如今，我们把这套关于结构与秩序的方法，扩展到了完整的居家场景。</p>
+        <p style="margin-bottom:0">目前品牌已推出四类产品系列，覆盖桌面、墙面、储物与出行四个方向，并持续以季度为单位更新配色与配件。</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Brand Philosophy</span>
+        <h2 id="aboutTitle">冂opho冂几ocx13 的品牌理念</h2>
+        <p>我们不追求一次性的惊艳，而更在意一件器物在三年、五年之后是否依然好用。冂opho冂几ocx13 的每一条折线、每一道接缝，都来自反复的推敲与试装。</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>结构先行，形式随后</h3>
+          <p>在冂opho冂几ocx13 的设计流程里，结构永远是第一步。我们先确定承重、开合与堆叠的方式，再讨论颜色与表面处理。这样的顺序保证了产品在视觉之外，拥有稳定的使用体验。</p>
+          <h3>材料诚实，细节克制</h3>
+          <p>我们尽量让材料以本来的样子呈现：木纹保留走向，金属保留拉丝手感，织物保留织造纹理。冂opho冂几ocx13 不依赖过度装饰，而是通过比例与收边来建立品质感。</p>
+        </div>
+        <div>
+          <h3>让收纳成为生活的一部分</h3>
+          <p>收纳不是把东西藏起来，而是让每件物品拥有明确的位置。冂opho冂几ocx13 希望帮助使用者建立一种可持续维持的秩序，而不是一次次重新整理。</p>
+          <h3>可持续的长期陪伴</h3>
+          <p>产品采用可替换配件与标准化接口，局部损坏无需整件更换。冂opho冂几ocx13 为常见配件提供长期供应，让器物陪伴的时间被尽可能延长。</p>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><strong>4</strong><span>核心产品系列</span></div>
+        <div class="stat"><strong>32</strong><span>可组合基础模块</span></div>
+        <div class="stat"><strong>5年</strong><span>常用配件供应承诺</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Series -->
+  <section id="series" class="alt" aria-labelledby="seriesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Collections</span>
+        <h2 id="seriesTitle">冂opho冂几ocx13 产品系列</h2>
+        <p>四个系列共享同一套接口逻辑，可以自由组合。点击下方标签可筛选查看不同方向的产品。</p>
+      </div>
+      <div class="toolbar" role="group" aria-label="产品筛选">
+        <button class="chip active" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="desk" aria-pressed="false">桌面</button>
+        <button class="chip" data-filter="wall" aria-pressed="false">墙面</button>
+        <button class="chip" data-filter="store" aria-pressed="false">储物</button>
+        <button class="chip" data-filter="travel" aria-pressed="false">出行</button>
+      </div>
+      <div class="grid grid-3" id="productGrid">
+        <article class="card" data-cat="desk">
+          <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=70" alt="冂opho冂几ocx13 桌面收纳托盘与笔记本组合" loading="lazy">
+          <div class="card-body">
+            <span class="tag">桌面系列</span>
+            <h3>桌面托盘 Tray 01</h3>
+            <p>浅沿设计，可容纳文具、钥匙与耳机，底部防滑垫保证移动时不划伤桌面。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="wall">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=70" alt="冂opho冂几ocx13 墙面挂板与置物架组合" loading="lazy">
+          <div class="card-body">
+            <span class="tag">墙面系列</span>
+            <h3>墙面挂板 Panel 02</h3>
+            <p>标准孔位挂板，可搭配挂钩、搁板与夹件，适合玄关与书桌上方的小型收纳。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="store">
+          <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=800&q=70" alt="冂opho冂几ocx13 模块化储物柜组合" loading="lazy">
+          <div class="card-body">
+            <span class="tag">储物系列</span>
+            <h3>模块储物柜 Cube 03</h3>
+            <p>可横向与纵向拼接，单格承重稳定，适合衣物、书籍与日常杂物的分层整理。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="travel">
+          <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=70" alt="冂opho冂几ocx13 出行收纳包与随身配件" loading="lazy">
+          <div class="card-body">
+            <span class="tag">出行系列</span>
+            <h3>出行收纳包 Pack 04</h3>
+            <p>分区明确，可折叠收纳，适合短途出行时整理衣物、线材与洗护用品。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="desk">
+          <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=70" alt="冂opho冂几ocx13 桌面线材整理配件" loading="lazy">
+          <div class="card-body">
+            <span class="tag">桌面系列</span>
+            <h3>线材整理夹 Clip 05</h3>
+            <p>磁吸底座配合柔性夹口，让桌面线材保持走向一致，取下时不残留胶痕。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="store">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=70" alt="冂opho冂几ocx13 卧室储物与床边收纳" loading="lazy">
+          <div class="card-body">
+            <span class="tag">储物系列</span>
+            <h3>床边收纳架 Shelf 06</h3>
+            <p>窄体设计适合床边与沙发侧，可放置书刊、水杯与常用小物，取放顺手。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">该分类下暂无产品，请切换其他标签查看。</p>
+    </div>
+  </section>
+
+  <!-- Scene -->
+  <section id="scene" aria-labelledby="sceneTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Everyday Scenes</span>
+        <h2 id="sceneTitle">冂opho冂几ocx13 融入的日常场景</h2>
+        <p>器物真正的价值发生在使用之中。我们整理了三个常见场景，看看冂opho冂几ocx13 如何自然地参与其中。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=70" alt="冂opho冂几ocx13 在办公桌面中的收纳应用" loading="lazy">
+          <div class="card-body">
+            <span class="tag gold">工作场景</span>
+            <h3>把桌面重新交还给思路</h3>
+            <p>开机之前先清空视线，是很多人的小习惯。冂opho冂几ocx13 的托盘与线材夹可以把零散物件集中到一侧，让手边只留下当下真正需要的东西。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=70" alt="冂opho冂几ocx13 在卧室中的床边收纳" loading="lazy">
+          <div class="card-body">
+            <span class="tag gold">居家场景</span>
+            <h3>床边三尺，也需要秩序</h3>
+            <p>睡前读物、眼镜、水杯与充电线，常常在床边堆成一小团。窄体收纳架让这些物件各归其位，起夜时也不再需要摸索。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?auto=format&fit=crop&w=900&q=70" alt="冂opho冂几ocx13 在玄关空间中的挂板应用" loading="lazy">
+          <div class="card-body">
+            <span class="tag gold">玄关场景</span>
+            <h3>进门第一眼，应该清爽</h3>
+            <p>钥匙、门禁卡、雨伞与信件在玄关短暂停留。挂板与托盘组合把动线缩短，也让出门前的检查变得更快。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="冂opho冂几ocx13 在共享空间中的模块组合" loading="lazy">
+          <div class="card-body">
+            <span class="tag gold">共享场景</span>
+            <h3>公共空间里的默契</h3>
+            <p>在多人共用的书桌或工作室里，模块化储物让每个人的物品有独立边界，减少相互占用的摩擦。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="alt" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Journal</span>
+        <h2 id="newsTitle">冂opho冂几ocx13 品牌资讯</h2>
+        <p>关于新系列、材料试验与工作坊日常的记录，我们在这里不定期更新。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=800&q=70" alt="冂opho冂几ocx13 工作坊中的材料试验现场" loading="lazy">
+          <div class="card-body">
+            <span class="tag">材料</span>
+            <h3>一次关于再生铝的表面试验</h3>
+            <p>我们尝试了三种喷砂粒度，最终选择了更细腻的那一档，让金属在光线下呈现更柔和的反光。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=70" alt="冂opho冂几ocx13 新系列产品在空间中的陈列" loading="lazy">
+          <div class="card-body">
+            <span class="tag">新品</span>
+            <h3>墙体系列新增两种规格</h3>
+            <p>针对小户型玄关，我们补充了更窄的挂板尺寸，并新增两种中性配色，方便与现有墙面协调。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=70" alt="冂opho冂几ocx13 团队在工作坊内讨论设计" loading="lazy">
+          <div class="card-body">
+            <span class="tag">团队</span>
+            <h3>工作坊开放日的三个问题</h3>
+            <p>来访者最常问的是：配件能单独买吗、旧件如何回收、以及能不能自己组合。答案是都可以。</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="actions" aria-label="互动操作">
+        <button class="act" id="likeBtn" aria-pressed="false">♡ 喜欢 <span class="num" id="likeNum">128</span></button>
+        <button class="act" id="favBtn" aria-pressed="false">☆ 收藏</button>
+        <button class="act" id="copyBtn">复制链接</button>
+        <button class="act" id="shareBtn">分享</button>
+        <button class="act" id="reportBtn">反馈问题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comments -->
+  <section id="comments" aria-labelledby="commentsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Community</span>
+        <h2 id="commentsTitle">使用者留言</h2>
+        <p>来自冂opho冂几ocx13 使用者的真实反馈与讨论，欢迎留下你的使用体验。</p>
+      </div>
+      <div class="comment-new">
+        <input type="text" id="commentInput" placeholder="写下你的使用体验……" aria-label="评论内容">
+        <button class="btn btn-primary" id="commentSend">发表留言</button>
+      </div>
+      <ul class="comment-list" id="commentList">
+        <li><span class="who">林先生</span><span class="when">2026-11-20</span><p style="margin:6px 0 0">桌面托盘用了半年，边角没有起翘，垫片也很稳。希望以后能出更大的尺寸。</p></li>
+        <li><span class="who">周女士</span><span class="when">2026-11-12</span><p style="margin:6px 0 0">墙面挂板装在玄关非常合适，孔位很规整，配件也不用额外打孔。</p></li>
+        <li><span class="who">陈同学</span><span class="when">2026-10-30</span><p style="margin:6px 0 0">储物柜的拼接逻辑很简单，第一次装也没看说明书就完成了。</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于冂opho冂几ocx13 的常见问答</h2>
+        <p>整理了一些被反复问到的问题，若仍有疑问可通过页面底部的方式联系。</p>
+      </div>
+      <div id="accGroup">
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">产品配件可以单独购买吗？<span class="mark">+</span></button>
+          <div class="acc-panel"><p>可以。冂opho冂几ocx13 的挂钩、搁板、夹件与垫片均支持单独购买，接口在系列之间保持通用。</p></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">不同系列能组合使用吗？<span class="mark">+</span></button>
+          <div class="acc-panel"><p>可以。桌面、墙面与储物系列共享同一套接口标准，能够按空间比例自由组合，出行系列为独立软质结构。</p></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">表面清洁需要注意什么？<span class="mark">+</span></button>
+          <div class="acc-panel"><p>建议使用微湿软布擦拭，避免含研磨颗粒的清洁剂。金属件潮湿后请及时擦干，以保持表面质感。</p></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">是否有线下体验空间？<span class="mark">+</span></button>
+          <div class="acc-panel"><p>冂opho冂几ocx13 目前设有工作坊展厅，需提前预约参观，具体时段可在联系表单中备注。</p></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn" aria-expanded="false">旧件损坏如何处理？<span class="mark">+</span></button>
+          <div class="acc-panel"><p>可联系客服更换对应配件，旧件由我们统一回收处理。标准化接口让局部替换成为可能。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Contact</span>
+        <h2 id="contactTitle">联系冂opho冂几ocx13</h2>
+        <p>合作、批发、媒体采访或参观预约，都可以通过以下方式与我们取得联系。</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>基本信息</h3>
+          <ul>
+            <li>品牌名称：冂opho冂几ocx13</li>
+            <li>工作坊展厅：需提前预约</li>
+            <li>客服时间：工作日 10:00–18:00</li>
+            <li>邮件咨询：hello@example.com</li>
+          </ul>
+          <p>我们会在两个工作日内回复。若你希望了解产品组合建议，可在邮件中附上空间照片与大致尺寸。</p>
+        </div>
+        <div>
+          <h3>留言入口</h3>
+          <p>填写下方信息，我们会根据内容类型转交给对应同事。</p>
+          <button class="btn btn-primary" id="openContact">打开留言表单</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>冂opho冂几ocx13</h4>
+        <p style="font-size:.92rem">围绕结构与秩序的日常器物品牌。冂opho冂几ocx13 持续在材料、接口与使用体验上做长期投入。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#about">品牌理念</a></li>
+          <li><a href="#series">产品系列</a></li>
+          <li><a href="#scene">生活场景</a></li>
+          <li><a href="#news">品牌资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>更多</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#comments">使用者留言</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 冂opho冂几ocx13 品牌官方网站　保留所有权利</div>
+  </div>
+</footer>
+
+<button id="top-btn" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="关闭">×</button>
+    <h3 id="modalTitle">留言表单</h3>
+    <form id="contactForm">
+      <div class="field">
+        <label for="cName">称呼</label>
+        <input id="cName" type="text" placeholder="如何称呼你" required>
+      </div>
+      <div class="field">
+        <label for="cMail">联系方式</label>
+        <input id="cMail" type="email" placeholder="邮箱或电话" required>
+      </div>
+      <div class="field">
+        <label for="cMsg">留言内容</label>
+        <textarea id="cMsg" rows="4" placeholder="想了解的产品或问题" required></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">提交留言</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* Mobile nav */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Product filter */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#productGrid .card');
+  var emptyTip=document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');c.setAttribute('aria-pressed','false');});
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter');
+      var count=0;
+      cards.forEach(function(card){
+        var show=(f==='all'||card.getAttribute('data-cat')===f);
+        card.style.display=show?'flex':'none';
+        if(show)count++;
+      });
+      emptyTip.style.display=count?'none':'block';
+    });
+  });
+
+  /* Like */
+  var likeBtn=document.getElementById('likeBtn');
+  var likeNum=document.getElementById('likeNum');
+  var liked=false;
+  likeBtn.addEventListener('click',function(){
+    liked=!liked;
+    var n=parseInt(likeNum.textContent,10);
+    likeNum.textContent=liked?n+1:n-1;
+    likeBtn.classList.toggle('on',liked);
+    likeBtn.setAttribute('aria-pressed',liked?'true':'false');
+    likeBtn.firstChild.nodeValue=liked?'♥ 已喜欢 ':'♡ 喜欢 ';
+  });
+
+  /* Favorite */
+  var favBtn=document.getElementById('favBtn');
+  var faved=false;
+  favBtn.addEventListener('click',function(){
+    faved=!faved;
+    favBtn.classList.toggle('on',faved);
+    favBtn.setAttribute('aria-pressed',faved?'true':'false');
+    favBtn.textContent=faved?'★ 已收藏':'☆ 收藏';
+    showToast(faved?'已加入收藏':'已取消收藏');
+  });
+
+  /* Copy */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){showToast('链接已复制');},function(){showToast('复制失败，请手动复制');});
+    }else{
+      var t=document.createElement('textarea');
+      t.value=url;document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');showToast('链接已复制');}catch(e){showToast('复制失败，请手动复制');}
+      document.body.removeChild(t);
+    }
+  });
+
+  /* Share & report */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    showToast('分享链接已准备好，可发送给朋友');
+  });
+  document.getElementById('reportBtn').addEventListener('click',function(){
+    showToast('反馈已收到，感谢你的提醒');
+  });
+
+  /* Accordion */
+  document.querySelectorAll('.acc-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var expanded=btn.getAttribute('aria-expanded')==='true';
+      btn.setAttribute('aria-expanded',expanded?'false':'true');
+      var panel=btn.nextElementSibling;
+      panel.style.maxHeight=expanded?'0px':panel.scrollHeight+'px';
+    });
+  });
+
+  /* Comment */
+  var commentInput=document.getElementById('commentInput');
+  var commentList=document.getElementById('commentList');
+  document.getElementById('commentSend').addEventListener('click',function(){
+    var val=commentInput.value.trim();
+    if(!val){showToast('请先填写留言内容');commentInput.focus();return;}
+    var li=document.createElement('li');
+    var now=new Date();
+    var d=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+    li.innerHTML='<span class="who">访客</span><span class="when">'+d+'</span><p style="margin:6px 0 0"></p>';
+    li.querySelector('p').textContent=val;
+    commentList.insertBefore(li,commentList.firstChild);
+    commentInput.value='';
+    showToast('留言已发表');
+  });
+
+  /* Modal */
+  var modalMask=document.getElementById('modalMask');
+  function openModal(){modalMask.classList.add('show');document.getElementById('cName').focus();}
+  function closeModal(){modalMask.classList.remove('show');}
+  document.getElementById('openContact').addEventListener('click',openModal);
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  modalMask.addEventListener('click',function(e){if(e.target===modalMask)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+  document.getElementById('contactForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    closeModal();
+    this.reset();
+    showToast('留言已提交，我们会尽快回复');
+  });
+
+  /* Back to top */
+  var topBtn=document.getElementById('top-btn');
+  window.addEventListener('scroll',function(){
+    topBtn.classList.toggle('show',window.scrollY>400);
+  },{passive:true});
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"冂opho冂几ocx13",
+  "url":"https://www.example.com/",
+  "description":"冂opho冂几ocx13 品牌官方网站，围绕结构与秩序的日常器物品牌，涵盖桌面、墙面、储物与出行系列。",
+  "foundingDate":"2021",
+  "email":"hello@example.com",
+  "sameAs":["https://www.example.com/"]
+}
+</script>
+</body>
+</html>
